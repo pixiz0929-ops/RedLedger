@@ -1,0 +1,76 @@
+/* A fitted camera in image coordinates with independent depth planes. */
+:root{--mx:0;--my:0}
+.art.vista{container-type:size;isolation:isolate;overflow:hidden;pointer-events:none;animation:none}
+.world,.weather,.distance,.near,.wings,.wings i,.wings b,.lamp,.weather i{position:absolute;pointer-events:none}
+.world{--aspect:1.5085;--px:50%;--py:50%;width:max(100cqw,calc(100cqh * var(--aspect)));aspect-ratio:var(--aspect);left:var(--px);top:var(--py);translate:calc(0% - var(--px)) calc(0% - var(--py));perspective:1200px;transform-style:preserve-3d}
+.home .world,.end .world{--aspect:1.778;--px:66%;--py:45%}
+.distance,.near{inset:0;background-size:100% 100%;background-repeat:no-repeat;transition:transform .75s ease-out}
+.distance{transform:translate3d(calc(var(--mx)*-4px),calc(var(--my)*-2px),-18px) scale(1.032)}
+.near{transform:translate3d(calc(var(--mx)*-9px),calc(var(--my)*-4px),11px) scale(1.008);mask-image:var(--mask,linear-gradient(90deg,black,transparent 16%))}
+.v-cover{--mask:linear-gradient(90deg,#000 19%,transparent 36%),linear-gradient(0deg,#000 8%,transparent 23%)}
+.v-hall{--mask:linear-gradient(90deg,black 11%,transparent 16%,transparent 84%,black 89%)}
+.v-study{--mask:linear-gradient(0deg,black 17%,transparent 28%),linear-gradient(115deg,black 6%,transparent 16%)}
+.v-feng{--mask:linear-gradient(90deg,black 6%,transparent 25%)}
+.v-garden{--mask:radial-gradient(ellipse 42% 23% at 7% 0%,black 40%,transparent 97%),radial-gradient(ellipse 46% 48% at 0% 100%,black 50%,transparent)}
+.v-wang{--mask:radial-gradient(ellipse 32% 83% at 0% 0%,black 62%,transparent 90%)}
+.v-e0,.v-e4{--mask:radial-gradient(ellipse 29% 40% at 97% 96%,black,transparent)}
+.v-e1,.v-e3{--mask:linear-gradient(150deg,black 4%,transparent 28%)}
+.v-e2,.v-e5{--mask:linear-gradient(-130deg,black 4%,transparent 28%)}
+.lamp{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffbb56a0,#ff973e30 38%,transparent);mix-blend-mode:screen;translate:-50% -50%;animation:flicker 4.7s infinite alternate;transition:transform .65s;transform:translate(calc(var(--mx)*-4px),calc(var(--my)*-2px))}
+@keyframes flicker{0%,53%,70%{opacity:.37;scale:.96}18%,60%,100%{opacity:.78;scale:1.12}48%,82%{opacity:.48;scale:1}}
+.play .portrait{translate:calc(var(--mx)*-10px) calc(var(--my)*-5px);rotate:y calc(var(--mx)*1.2deg);transition:translate .58s,rotate .64s}
+.wings{inset:0;overflow:hidden;z-index:1}
+.wings i{inset:-8% auto -8% -12px;width:clamp(30px,2.75vw,54px);background:linear-gradient(90deg,#120f0eee,#4d2919cc 52%,#100f0feb 85%,#ad824b72 88%,#1e0d04 93%);box-shadow:10px 1px 28px #060304aa;filter:blur(1.25px);transform:perspective(640px) translate3d(calc(var(--mx)*-18px),calc(var(--my)*-10px),48px) rotateY(18deg);transition:transform .43s}
+.wings i:before{content:'';position:absolute;inset:0 19%;background:repeating-linear-gradient(45deg,#c8964735 0 2px,transparent 2px 13px),repeating-linear-gradient(-45deg,#c8964735 0 2px,transparent 2px 13px)}
+.wings i+i{left:auto;right:-12px;box-shadow:-10px 1px 25px #0006}
+.feng.wings i,.wang.wings i{width:4vw;background:linear-gradient(86deg,#140e10 5%,#672315 37%,#260e13 46%,#652511 79%,#170c0b 88%,#9a6535 90%,#2a1610);border-radius:0 0 85% 0;opacity:.83}
+.wang.wings i{filter:hue-rotate(157deg) blur(2px)}
+.garden.wings b{width:30vw;height:17vw;top:5%;left:-2%;background:url('/art/garden.webp') left top / 145% auto;mask-image:radial-gradient(ellipse 90% 39% at 0 0,black 32%,transparent),radial-gradient(ellipse 24% 95% at 0 0,black 20%,transparent);filter:blur(1.5px);transition:transform .47s;transform:translate3d(calc(var(--mx)*-24px),calc(var(--my)*-11px),40px)}
+header,nav{z-index:3;position:relative}
+.weather{inset:0;overflow:hidden;translate:calc(-14px * var(--mx)) calc(-8px * var(--my));transition:translate .65s}
+.weather i{width:2px;height:2px;background:#ffe6a8;border-radius:50%;box-shadow:0 0 5px #f5bc71aa;left:var(--x);top:var(--y);opacity:0;animation:drift var(--speed) linear infinite var(--delay)}
+@keyframes drift{0%,100%{opacity:0}35%{opacity:.4}70%{opacity:.22}100%{transform:translate(55px,-17vh)}}
+.flowers i,.autumn i,.rain i{top:-5%;background:#f7c0af;border-radius:100% 0 70% 20%;width:9px;height:5px;animation-name:scatter}
+.autumn i{background:#c98245}
+.rain i{border-radius:0;width:1px;height:6vh;background:linear-gradient(transparent,#d0dbea88);animation-name:shower;box-shadow:none}
+@keyframes scatter{10%,58%{opacity:.8}50%{transform:translate(-3vw,53vh) rotate(195deg) rotateX(42deg)}100%{transform:translate(9vw,110vh) rotate(520deg) rotateX(210deg)}}
+@keyframes shower{0%{transform:rotate(14deg)}30%,80%{opacity:.45}100%{transform:translate(-26vh,118vh) rotate(14deg)}}
+.cut{position:fixed;inset:0;z-index:80;overflow:hidden;cursor:pointer;isolation:isolate;touch-action:manipulation}
+.outgoing,.shade{position:absolute;inset:0}
+.shade{background:#0a0909}
+.intertitle{position:absolute;inset:0;display:grid;place-items:center;color:#ffe4af;font-size:clamp(22px,3vw,52px);text-shadow:0 2px 15px #000,0 0 40px #000;white-space:nowrap}
+.cut small{position:absolute;bottom:5vh;right:4vw;color:#e2cda5;font-size:14px;letter-spacing:.2em}
+.leaf{position:absolute;inset:0;margin:auto;width:min(68%,660px);height:min(52vh,430px);background:repeating-linear-gradient(90deg,#a55f411f 0 1px,transparent 1px 5%),#e2cdab;box-shadow:0 5px 52px #0006;outline:3px double #a47148;outline-offset:-18px;transform-origin:left}
+.leaf div{position:absolute;right:11%;top:14%;writing-mode:vertical-rl;font-size:clamp(17px,3.1vh,29px);letter-spacing:.22em}
+.leaf i{position:absolute;top:41%;left:34%;padding:.15em .28em;font:700 4.7vh/1.1 var(--kai);outline:4px double #ad2b21;outline-offset:2px;background:#ac2417;color:#edcd9b;border-radius:3px}
+.bg-e0{background-image:url('/art/endings/典尽春衣.webp')}
+.bg-e1{background-image:url('/art/endings/一树秋声.webp')}
+.bg-e2{background-image:url('/art/endings/独守空庭.webp')}
+.bg-e3{background-image:url('/art/endings/金笼深锁.webp')}
+.bg-e4{background-image:url('/art/endings/海棠再开.webp')}
+.bg-e5{background-image:url('/art/endings/风雨持家.webp')}
+.end{background:#151518;justify-content:start;color:#f5e7ce;padding:4vh 7vw}
+.end .art{filter:none;position:fixed}
+.end .world{animation:longshot 28s ease-in-out infinite alternate}
+@keyframes longshot{from{transform:scale(1.01)}to{transform:scale(1.09) translateX(-1.5%)}}
+.end:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0c10f5 0%,#100f16d9 32%,transparent 77%)}
+.end article.paper{border:0;outline:none;box-shadow:none;background:none;text-align:left;padding:0;width:min(46vw,600px);animation:come 1s 1.05s both}
+.end h2,.end .sub,.end .stats b,.case .bar b{color:#f6d192}.end .bar{background:#f6d19233}.end .bar i{background:#d3a366}
+.end h2{font-size:clamp(38px,5vw,76px);letter-spacing:.17em}.end .wide{margin:1.8em 0 .8em}
+.end .minor{font-size:.88em}.end .minor:hover{color:#efc889}
+.ledger .journal{padding:.8em 1em;background:#ddc59744;line-height:1.75;font-size:.92em}
+@media(max-width:850px){.wings{display:none}.play .portrait{translate:0 0;rotate:none}.end{align-items:end;padding:31vh 6vw 4vh}.end:before{background:linear-gradient(transparent,#0b0c10cc 30%,#0f1014fa 67%)}.end article.paper{width:100%}.end .world{--px:79%;--py:15%}.end .art{height:55vh}.end .minor{padding:.3em .55em}.pin{font-size:12px;white-space:nowrap}.pin0{top:13%;left:42%}.pin2{top:36%;left:68%}.pin4{left:65%}.case .opt{gap:.4em}.case .opt small{max-width:42%}.person{gap:12px}.sheet .person .face{width:25%}.home .world{--px:77%;--py:20%}}
+@media(max-width:390px){.pin4{left:auto;right:2%}.case .summary .wide{margin-left:0}.tools{font-size:13px}}
+.quiet *,.quiet *:before,.quiet *:after{animation:none!important;transition:none!important}
+.quiet .weather,.quiet .lamp{display:none}.quiet{--mx:0!important;--my:0!important}
+
+.leaving:before{display:none}.end article.paper{animation:come .7s both}.end.arrived article.paper,.end.revealing article.paper{animation:none}
+.end [data-a=review]{font-size:14px;margin:0;padding:.12em 0}.end .wide{margin:1em 0}
+@media(max-width:850px){nav{position:sticky;bottom:0}.pin{min-height:34px}.mapbox .pin0{left:37%}.mapbox .pin2{top:39%;left:auto;right:3%}.play .opt{min-height:43px}.summary .wide{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.quiet .end article{opacity:1}}
+@media(max-width:850px){.stage .opt{min-height:44px}.home .tools button{min-height:40px}.pin.pin0{left:36%}.end .minor{font-size:14px}}
+.home .tools .firstGuide{color:#ffe0a4;border-bottom:1px solid #e5be7eb0;padding-bottom:.3em}
+.extra{display:flex;color:#f3ce91;border:1px solid #d4ae6c8a;padding:.45em .9em;margin:.6em 0 1em;font-size:.91em}
+.extra:hover:enabled{color:#ffeac5;background:#7f3829}
+#budgetNet{color:#8b3221}
+@media(max-width:650px){.tools{flex-wrap:wrap;gap:.1em}.home .tools .firstGuide{font-size:13px;letter-spacing:0}.tools button svg{width:16px}.home .tools button{padding:.25em}.tools .controls button:first-child{padding:0 4px}.extra{font-size:14px}}
